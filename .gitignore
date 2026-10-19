@@ -1,0 +1,6 @@
+# Local-only originals: photo, resume, design reference (not for publishing)
+source/
+*.docx
+*.pdf
+Thumbs.db
+.DS_Store
