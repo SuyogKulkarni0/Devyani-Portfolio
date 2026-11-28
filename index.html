@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#07090d">
 <meta name="color-scheme" content="dark">
 <title>Devyani Deshmukh | EV Strategy, Planning & Analytics</title>
-<meta name="description" content="Devyani Deshmukh: strategy, planning and analytics for EV charging and battery-swapping networks in India.">
+<meta name="description" content="Devyani Deshmukh: strategy, planning and analytics for EV charging and battery-swapping networks in India. Open to cloud operations engineering and strategy & management roles.">
 <meta property="og:title" content="Devyani Deshmukh | EV Strategy, Planning & Analytics">
-<meta property="og:description" content="Strategy, planning and analytics for EV charging and battery-swapping networks in India.">
+<meta property="og:description" content="EV strategy, planning and analytics, with hands-on cloud operations experience. Open to cloud operations engineering and strategy & management roles.">
 <meta property="og:image" content="https://suyogkulkarni0.github.io/Devyani-Portfolio/img/og.jpg">
 <meta property="og:url" content="https://suyogkulkarni0.github.io/Devyani-Portfolio/">
 <meta name="twitter:card" content="summary_large_image">
@@ -241,6 +241,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 
 @media(min-width:1061px){nav{display:grid;grid-template-columns:1fr auto 1fr}nav .logo{justify-self:start}nav .links{justify-self:center}nav>div:last-child{justify-self:end}}
+/* career tracks */
+.tabs{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:40px;background:var(--surface);border:1px solid var(--line2);margin-bottom:36px}
+.tab{min-height:52px;padding:0 28px;border-radius:34px;border:0;background:none;color:var(--soft);font:600 14.5px var(--sans);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2;text-align:center}
+.tab .i{font-size:18px}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{background:var(--accent);color:var(--onacc)}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;animation:pin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.skl{padding:26px}
+.skl .ico{width:42px;height:42px;font-size:20px;margin-bottom:18px}
+.skl h3{font:600 16px var(--sans);margin-bottom:6px}
+.skl p{font-size:14px;color:var(--muted);line-height:1.62}
+.proof{padding:30px;display:flex;flex-direction:column;gap:26px;align-self:start}
+.proof .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:12px}
+.proof a.lnk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--soft);transition:.2s}
+.proof a.lnk:last-child{border-bottom:0}
+.proof a.lnk .i{color:var(--accent);font-size:16px}
+.proof a.lnk:hover{color:var(--accent)}
+.proof p{font-size:14.5px;color:var(--soft);line-height:1.6}
+.proof p b{color:var(--text);font-weight:600}
+.alt .tl div:before{background:var(--bg2)}
+@media(max-width:1180px){.links a{padding:10px 10px;font-size:13px}}
+@media(max-width:1060px){.panel.on{grid-template-columns:minmax(0,1fr)}.proof{align-self:stretch}.tabs{display:grid;width:100%}}
+@media(max-width:640px){.caps{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px;font-size:13px;gap:8px;min-height:56px;flex-direction:column}.tab .i{font-size:17px}.tabs{margin-bottom:26px}.skl{padding:22px}.proof{padding:24px}}
 /* ===== tablet ===== */
 @media(max-width:1060px){
  :root{--hdr:68px}
@@ -364,13 +390,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="link" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
 </defs></svg>
 <div id="prog"></div><div id="spot"></div>
 
 <header id="hd"><div class="wrap"><nav>
   <a href="#home" class="logo"><i>D</i> Devyani Deshmukh</a>
   <ul class="links" id="links">
-    <li><a href="#about">About</a></li><li><a href="#swap">Operations</a></li><li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li><li><a href="#roles">Roles</a></li><li><a href="#swap">Operations</a></li><li><a href="#experience">Experience</a></li>
     <li><a href="#network">Strategy</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
     <li class="menu-cta"><a class="btn p" href="mailto:ddevyani283@gmail.com">Email me <svg class="i"><use href="#arrow"/></svg></a></li>
   </ul>
@@ -399,7 +426,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div><small>Currently</small><b>Energy in Motion</b></div>
     <div><small>Role</small><b>Strategy, Planning &amp; Analytics</b></div>
     <div><small>Based in</small><b>Pune, India</b></div>
-    <div><small>Open to</small><b>Systems · Strategy · Ops</b></div>
+    <div><small>Open to</small><b>Cloud Ops · Strategy · Mgmt</b></div>
   </div></div></div>
 </section>
 
@@ -434,7 +461,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="alt" id="swap"><div class="wrap">
+<section class="alt" id="roles"><div class="wrap">
+  <div class="head rv"><div class="eb">Career focus</div>
+  <h2>Two tracks, <em class="it">one profile</em></h2>
+  <p class="sub">Whether the work is keeping systems reliable or steering where a business goes next, here is how my experience maps to each. Everything below comes from work I have done.</p></div>
+  <div class="tabs rv" role="tablist" aria-label="Career track">
+    <button class="tab" role="tab" id="tab-cloud" aria-selected="true" aria-controls="cloud" data-p="cloud"><svg class="i"><use href="#act"/></svg>Cloud Operations Engineering</button>
+    <button class="tab" role="tab" id="tab-strategy" aria-selected="false" aria-controls="strategy" data-p="strategy"><svg class="i"><use href="#compass"/></svg>Strategy &amp; Management</button>
+  </div>
+  <div class="panel on" id="cloud" role="tabpanel" aria-labelledby="tab-cloud"><div class="caps"><div class="card skl"><span class="ico"><svg class="i"><use href="#act"/></svg></span><h3>Uptime &amp; reliability monitoring</h3><p>Built a dashboard that classifies trucks, chargers and swap stations as operational, degraded or down from telemetry freshness.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#bell"/></svg></span><h3>Incident alerting</h3><p>Per-person email alerts on state change, not on every poll, mapped across hundreds of assets.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Secure access</h3><p>OIDC / OAuth 2.0 single sign-on (Zitadel) with role-based access control and user-scoped data.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><h3>Containerised delivery</h3><p>Docker Compose stacks with an Nginx reverse proxy, DB healthchecks, readiness endpoints and PostgreSQL migrations.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#code"/></svg></span><h3>Integrations &amp; telemetry</h3><p>GPS / OBD telemetry, MQTT, OCPP, webhooks, REST and GraphQL gateways with rate-limit-aware polling.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#swap"/></svg></span><h3>Operational discipline</h3><p>SOP compliance, fault diagnosis through to closure, and preventive follow-ups that reduce downtime.</p></div></div><aside class="card proof"><div><div class="lbl">Evidence on this site</div><a class="lnk" href="#projects">Uptime dashboard<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Down-alerting system<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Multi-tenant platform<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#swap">Station operations loop<svg class="i"><use href="#arrow"/></svg></a></div><div><div class="lbl">Toolbox</div><div class="chips"><span>AWS</span><span>Docker &amp; Compose</span><span>Nginx</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Git / GitHub</span><span>Postman &amp; UAT</span><span>JIRA</span></div></div><div><div class="lbl">Certified</div><p><b>Oracle Cloud Infrastructure 2025</b> Foundations Associate</p></div></aside></div>
+  <div class="panel" id="strategy" role="tabpanel" aria-labelledby="tab-strategy"><div class="caps"><div class="card skl"><span class="ico"><svg class="i"><use href="#pin"/></svg></span><h3>Network planning</h3><p>Analyse demand, utilisation and site performance to decide where and how to scale the charging and swapping network.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#trend"/></svg></span><h3>KPI reporting &amp; governance</h3><p>Structured reporting to leadership on station and product performance, challenges and solutions.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#users"/></svg></span><h3>Vendor &amp; partner management</h3><p>Charger strategy, vendor management and CPO network integration for end-to-end e-mobility.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#compass"/></svg></span><h3>Cross-functional delivery</h3><p>Drive projects with Sales, IT, Product and Plant teams from planning to execution.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#zap"/></svg></span><h3>Process optimisation</h3><p>Remove manual workflows and system inefficiencies, and introduce new processes after finding gaps and stakeholder needs.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><h3>Generalist range</h3><p>Product, sales, customer success, operations, compliance, legal and investor relations as the business needs.</p></div></div><aside class="card proof"><div><div class="lbl">Evidence on this site</div><a class="lnk" href="#network">Network planning approach<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#experience">Role &amp; responsibilities<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#swap">Station operations loop<svg class="i"><use href="#arrow"/></svg></a></div><div><div class="lbl">Toolbox</div><div class="chips"><span>SQL</span><span>Python</span><span>Advanced Excel</span><span>Power BI</span><span>KPI reporting</span><span>Stakeholder &amp; project management</span><span>Trend &amp; root-cause analysis</span></div></div><div><div class="lbl">Strengths</div><p>Techno-commercial mindset, clear communication, analytical thinking and ownership.</p></div></aside></div>
+</div></section>
+
+<section id="swap"><div class="wrap">
   <div class="head rv"><div class="eb">On the ground</div>
   <h2>Keeping every <em class="it">swap</em> smooth</h2>
   <p class="sub">A battery swap is a quick, repeatable loop. Here's where I come in at each step of the station experience.</p></div>
@@ -446,7 +485,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
+<section class="alt" id="experience"><div class="wrap">
   <div class="head rv"><div class="eb">Experience</div>
   <h2>Strategy meets <em class="it">operations</em></h2></div>
   <div class="card job rv">
@@ -471,7 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="alt" id="network"><div class="wrap net">
+<section id="network"><div class="wrap net">
   <div class="rv">
     <div class="card map">
       <svg viewBox="0 0 500 360" aria-label="Illustrative charging and swapping network">
@@ -503,7 +542,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="projects"><div class="wrap">
+<section class="alt" id="projects"><div class="wrap">
   <div class="head rv"><div class="eb">Projects</div>
   <h2>Technology that keeps the <em class="it">network running</em></h2>
   <p class="sub">Internal tools I built or co-built so teams can see fleet and charging infrastructure health in real time.</p></div>
@@ -534,7 +573,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="alt" id="skills"><div class="wrap">
+<section id="skills"><div class="wrap">
   <div class="head rv"><div class="eb">Skills</div>
   <h2>Business first, <em class="it">tech</em> to back it up</h2>
   <p class="sub">Strategy and operations skills lead, supported by a hands-on data and engineering toolkit.</p></div>
@@ -546,7 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="education"><div class="wrap">
+<section class="alt" id="education"><div class="wrap">
   <div class="head rv"><div class="eb">Background</div>
   <h2>Education &amp; <em class="it">certifications</em></h2></div>
   <div class="two rv">
@@ -565,11 +604,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="alt" id="contact"><div class="wrap"><div class="cbox rv">
+<section id="contact"><div class="wrap"><div class="cbox rv">
   <img class="avatar" src="img/avatar.jpg" width="92" height="92" alt="Devyani Deshmukh" loading="lazy" decoding="async">
   <div class="eb">Contact</div>
   <h2>Let's electrify <em class="it">what's next</em></h2>
-  <p class="sub">Open to roles in systems engineering, strategy and operations across EV, energy and fleet analytics.</p>
+  <p class="sub">Open to roles in cloud operations engineering and strategy &amp; management, across EV, energy and fleet analytics.</p>
   <div class="cta"><a class="btn p" href="mailto:ddevyani283@gmail.com">Email me <svg class="i"><use href="#arrow"/></svg></a><button class="btn g" id="copy">Copy email</button></div>
   <div class="cl">
     <a href="mailto:ddevyani283@gmail.com"><small>Email</small>ddevyani283@gmail.com</a>
@@ -669,6 +708,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   io.unobserve(e.target);
 }),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
+
+/* career track tabs */
+(function(){
+  const tabs=$$('.tab'),panels=$$('.panel');
+  function pick(id){tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.p===id)));panels.forEach(p=>p.classList.toggle('on',p.id===id))}
+  tabs.forEach(t=>{t.addEventListener('click',()=>pick(t.dataset.p));
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(tabs.indexOf(t)+1)%tabs.length];n.focus();pick(n.dataset.p)}})});
+  const q=new URLSearchParams(location.search).get('track');if(q==='strategy'||q==='cloud')pick(q);
+})();
 
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('ddevyani283@gmail.com')}catch(e){}
   const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
