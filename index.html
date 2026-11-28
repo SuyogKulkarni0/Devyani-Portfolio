@@ -18,14 +18,14 @@
 <link rel="preload" as="image" href="img/hero-desktop.jpg" media="(min-width:761px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07090d;--bg2:#0a0e14;--surface:rgba(255,255,255,.03);--surface2:rgba(255,255,255,.06);
   --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);
   --text:#f2f4f6;--soft:#b8c1cc;--muted:#8591a0;
   --accent:#4be3b0;--gold:#d9bb82;--onacc:#04120d;--warn:#f0b35a;--bad:#f07a86;
-  --serif:"Instrument Serif",Georgia,serif;--sans:Manrope,system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--sky:#5cc8ff;--sans:Manrope,system-ui,-apple-system,sans-serif;
   --r:20px;--maxw:1160px;--gut:clamp(20px,5vw,32px);--hdr:72px;
   --sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px);
 }
@@ -106,9 +106,9 @@ body.menu .burger span:nth-child(2){top:23px;transform:rotate(-45deg)}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* sections */
 section{padding:128px 0;position:relative;z-index:1}
-section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+section.alt{background-color:var(--bg2);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;border-block:1px solid var(--line)}
 .head{max-width:720px;margin-bottom:60px}
-.eb{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.eb{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
 .eb:before{content:"";width:28px;height:1px;background:var(--accent)}
 h2{font:400 clamp(34px,4.6vw,60px)/1.07 var(--serif);letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:17px;margin-top:16px;max-width:600px}
@@ -267,6 +267,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:1180px){.links a{padding:10px 10px;font-size:13px}}
 @media(max-width:1060px){.panel.on{grid-template-columns:minmax(0,1fr)}.proof{align-self:stretch}.tabs{display:grid;width:100%}}
 @media(max-width:640px){.caps{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px;font-size:13px;gap:8px;min-height:56px;flex-direction:column}.tab .i{font-size:17px}.tabs{margin-bottom:26px}.skl{padding:22px}.proof{padding:24px}}
+/* cloud look */
+.fog{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.3}
+.fog1{width:540px;height:220px;left:-8%;top:16%;background:radial-gradient(ellipse,rgba(92,200,255,.6),transparent 70%);animation:drift 42s ease-in-out infinite alternate}
+.fog2{width:640px;height:260px;right:-12%;top:58%;background:radial-gradient(ellipse,rgba(75,227,176,.5),transparent 70%);animation:drift 56s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(90px,-18px)}}
+.console{position:absolute;z-index:3;right:6%;bottom:210px;width:300px;border-radius:16px;background:rgba(10,15,21,.8);border:1px solid var(--line2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 22px 54px rgba(0,0,0,.55);font-family:var(--mono);overflow:hidden}
+.console .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--soft)}
+.console .bar i{width:8px;height:8px;border-radius:50%;background:#ff6577}.console .bar i:nth-child(2){background:#f0b35a}.console .bar i:nth-child(3){background:var(--accent)}
+.console .bar span{margin-left:6px}.console .bar em{margin-left:auto;font-style:normal;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.console .row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;font-size:11.5px;color:var(--soft);border-bottom:1px solid rgba(255,255,255,.04)}
+.console .row b{font-weight:500;transition:color .4s}
+.console .cs.ok{color:var(--accent)}.console .cs.warn{color:var(--warn)}
+.console .foot{padding:10px 14px;font-size:10.5px;color:var(--muted)}
+/* architecture */
+.arch{padding:40px 44px;display:grid;gap:0}
+.lbl-m{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.lbl-m b{color:var(--muted);font-weight:500}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.nd{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.nd .ico{width:40px;height:40px;font-size:19px;border-color:rgba(92,200,255,.3);color:var(--sky);background:rgba(92,200,255,.07)}
+.nd b{display:block;font:600 14.5px var(--sans);line-height:1.3}
+.nd small{display:block;font:400 11.5px var(--mono);color:var(--muted);margin-top:2px}
+.compose{position:relative;border:1px dashed rgba(92,200,255,.5);border-radius:22px;padding:26px 22px 22px;background:rgba(92,200,255,.035)}
+.compose>.lbl-m{margin-bottom:14px}
+.compose .edge{margin-top:14px}
+.flow{height:44px;width:2px;margin:6px auto;position:relative;background:linear-gradient(180deg,transparent 0,var(--sky) 50%,transparent 100%);background-size:100% 200%;animation:flowd 1.8s linear infinite}
+.flow:after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--sky);border-bottom:0}
+@keyframes flowd{to{background-position:0 -200%}}
+.arch-cap{font-size:12.5px;color:var(--muted);margin-top:22px;text-align:center}
+@media(max-width:1060px){.console{display:none}}
+@media(max-width:640px){.arch{padding:26px 18px}.compose{padding:22px 14px 16px}.nodes{grid-template-columns:minmax(0,1fr)}.fog{filter:blur(40px);opacity:.22}}
 /* ===== tablet ===== */
 @media(max-width:1060px){
  :root{--hdr:68px}
@@ -391,6 +422,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="link" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
 <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
 </defs></svg>
 <div id="prog"></div><div id="spot"></div>
 
@@ -411,6 +443,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <img src="img/hero-desktop.jpg" width="1672" height="941" alt="Devyani Deshmukh seated at a desk in a bright office" fetchpriority="high" decoding="async">
   </picture>
   <canvas id="road" aria-hidden="true"></canvas>
+  <div class="fog fog1" aria-hidden="true"></div><div class="fog fog2" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="tagline"><b></b> Strategy, Planning &amp; Analytics · Energy in Motion</div>
@@ -420,8 +453,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="cta"><a class="btn p" href="#experience">Explore my work <svg class="i"><use href="#arrow"/></svg></a><a class="btn g" href="mailto:ddevyani283@gmail.com">Let's talk</a></div>
     </div>
   </div>
-  <div class="hchip hc1"><i><svg class="i"><use href="#zap"/></svg></i><div>EV Strategy<small>Network planning</small></div></div>
-  <div class="hchip hc2"><i><svg class="i"><use href="#bat"/></svg></i><div>Battery Swapping<small>Station operations</small></div></div>
+
+  <div class="console" aria-label="Illustrative service health panel">
+    <div class="bar"><i></i><i></i><i></i><span>service-health</span><em>illustrative</em></div>
+    <div class="row"><span>telemetry-ingest</span><b class="cs ok">&#9679; operational</b></div>
+    <div class="row"><span>alert-pipeline</span><b class="cs ok">&#9679; operational</b></div>
+    <div class="row"><span>dashboard-api</span><b class="cs ok">&#9679; operational</b></div>
+    <div class="row"><span>sso-gateway</span><b class="cs ok">&#9679; operational</b></div>
+    <div class="foot">alerts fire on state change only</div>
+  </div>
   <div class="herobar"><div class="wrap"><div class="hb">
     <div><small>Currently</small><b>Energy in Motion</b></div>
     <div><small>Role</small><b>Strategy, Planning &amp; Analytics</b></div>
@@ -469,7 +509,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <button class="tab" role="tab" id="tab-cloud" aria-selected="true" aria-controls="cloud" data-p="cloud"><svg class="i"><use href="#act"/></svg>Cloud Operations Engineering</button>
     <button class="tab" role="tab" id="tab-strategy" aria-selected="false" aria-controls="strategy" data-p="strategy"><svg class="i"><use href="#compass"/></svg>Strategy &amp; Management</button>
   </div>
-  <div class="panel on" id="cloud" role="tabpanel" aria-labelledby="tab-cloud"><div class="caps"><div class="card skl"><span class="ico"><svg class="i"><use href="#act"/></svg></span><h3>Uptime &amp; reliability monitoring</h3><p>Built a dashboard that classifies trucks, chargers and swap stations as operational, degraded or down from telemetry freshness.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#bell"/></svg></span><h3>Incident alerting</h3><p>Per-person email alerts on state change, not on every poll, mapped across hundreds of assets.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Secure access</h3><p>OIDC / OAuth 2.0 single sign-on (Zitadel) with role-based access control and user-scoped data.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><h3>Containerised delivery</h3><p>Docker Compose stacks with an Nginx reverse proxy, DB healthchecks, readiness endpoints and PostgreSQL migrations.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#code"/></svg></span><h3>Integrations &amp; telemetry</h3><p>GPS / OBD telemetry, MQTT, OCPP, webhooks, REST and GraphQL gateways with rate-limit-aware polling.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#swap"/></svg></span><h3>Operational discipline</h3><p>SOP compliance, fault diagnosis through to closure, and preventive follow-ups that reduce downtime.</p></div></div><aside class="card proof"><div><div class="lbl">Evidence on this site</div><a class="lnk" href="#projects">Uptime dashboard<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Down-alerting system<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Multi-tenant platform<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#swap">Station operations loop<svg class="i"><use href="#arrow"/></svg></a></div><div><div class="lbl">Toolbox</div><div class="chips"><span>AWS</span><span>Docker &amp; Compose</span><span>Nginx</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Git / GitHub</span><span>Postman &amp; UAT</span><span>JIRA</span></div></div><div><div class="lbl">Certified</div><p><b>Oracle Cloud Infrastructure 2025</b> Foundations Associate</p></div></aside></div>
+  <div class="panel on" id="cloud" role="tabpanel" aria-labelledby="tab-cloud"><div class="caps"><div class="card skl"><span class="ico"><svg class="i"><use href="#act"/></svg></span><h3>Uptime &amp; reliability monitoring</h3><p>Built a dashboard that classifies trucks, chargers and swap stations as operational, degraded or down from telemetry freshness.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#bell"/></svg></span><h3>Incident alerting</h3><p>Per-person email alerts on state change, not on every poll, mapped across hundreds of assets.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Secure access</h3><p>OIDC / OAuth 2.0 single sign-on (Zitadel) with role-based access control and user-scoped data.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><h3>Containerised delivery</h3><p>Docker Compose stacks with an Nginx reverse proxy, DB healthchecks, readiness endpoints and PostgreSQL migrations.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#code"/></svg></span><h3>Integrations &amp; telemetry</h3><p>GPS / OBD telemetry, MQTT, OCPP, webhooks, REST and GraphQL gateways with rate-limit-aware polling.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#swap"/></svg></span><h3>Operational discipline</h3><p>SOP compliance, fault diagnosis through to closure, and preventive follow-ups that reduce downtime.</p></div></div><aside class="card proof"><div><div class="lbl">Evidence on this site</div><a class="lnk" href="#projects">Uptime dashboard<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Down-alerting system<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#projects">Multi-tenant platform<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#architecture">Platform architecture<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#swap">Station operations loop<svg class="i"><use href="#arrow"/></svg></a></div><div><div class="lbl">Toolbox</div><div class="chips"><span>AWS</span><span>Docker &amp; Compose</span><span>Nginx</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Git / GitHub</span><span>Postman &amp; UAT</span><span>JIRA</span></div></div><div><div class="lbl">Certified</div><p><b>Oracle Cloud Infrastructure 2025</b> Foundations Associate</p></div></aside></div>
   <div class="panel" id="strategy" role="tabpanel" aria-labelledby="tab-strategy"><div class="caps"><div class="card skl"><span class="ico"><svg class="i"><use href="#pin"/></svg></span><h3>Network planning</h3><p>Analyse demand, utilisation and site performance to decide where and how to scale the charging and swapping network.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#trend"/></svg></span><h3>KPI reporting &amp; governance</h3><p>Structured reporting to leadership on station and product performance, challenges and solutions.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#users"/></svg></span><h3>Vendor &amp; partner management</h3><p>Charger strategy, vendor management and CPO network integration for end-to-end e-mobility.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#compass"/></svg></span><h3>Cross-functional delivery</h3><p>Drive projects with Sales, IT, Product and Plant teams from planning to execution.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#zap"/></svg></span><h3>Process optimisation</h3><p>Remove manual workflows and system inefficiencies, and introduce new processes after finding gaps and stakeholder needs.</p></div><div class="card skl"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><h3>Generalist range</h3><p>Product, sales, customer success, operations, compliance, legal and investor relations as the business needs.</p></div></div><aside class="card proof"><div><div class="lbl">Evidence on this site</div><a class="lnk" href="#network">Network planning approach<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#experience">Role &amp; responsibilities<svg class="i"><use href="#arrow"/></svg></a><a class="lnk" href="#swap">Station operations loop<svg class="i"><use href="#arrow"/></svg></a></div><div><div class="lbl">Toolbox</div><div class="chips"><span>SQL</span><span>Python</span><span>Advanced Excel</span><span>Power BI</span><span>KPI reporting</span><span>Stakeholder &amp; project management</span><span>Trend &amp; root-cause analysis</span></div></div><div><div class="lbl">Strengths</div><p>Techno-commercial mindset, clear communication, analytical thinking and ownership.</p></div></aside></div>
 </div></section>
 
@@ -573,7 +613,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="architecture"><div class="wrap">
+  <div class="head rv"><div class="eb">Architecture</div>
+  <h2>How the pieces <em class="it">fit together</em></h2>
+  <p class="sub">A simplified view of the uptime and alerting platform: telemetry in, health classified, the right person alerted, and everything behind single sign-on.</p></div>
+  <div class="card arch rv">
+    <div class="lbl-m">01 <b>/</b> Sources</div>
+    <div class="nodes"><div class="nd"><span class="ico"><svg class="i"><use href="#truck"/></svg></span><div><b>Trucks</b><small>GPS / OBD telemetry</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#plug"/></svg></span><div><b>Chargers</b><small>OCPP</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#bat"/></svg></span><div><b>Swap stations</b><small>MQTT · station reports</small></div></div></div>
+    <div class="flow"></div>
+    <div class="lbl-m">02 <b>/</b> Ingest</div>
+    <div class="nodes"><div class="nd"><span class="ico"><svg class="i"><use href="#layers"/></svg></span><div><b>GraphQL gateway</b><small>live platform data</small></div></div></div>
+    <div class="flow"></div>
+    <div class="compose">
+      <div class="lbl-m">03 <b>/</b> Platform <b>·</b> docker compose</div>
+      <div class="nodes"><div class="nd"><span class="ico"><svg class="i"><use href="#route"/></svg></span><div><b>Poller</b><small>fixed cadence · within rate limits</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#act"/></svg></span><div><b>Health classifier</b><small>operational · degraded · down</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#bell"/></svg></span><div><b>Alert engine</b><small>one alert per state change</small></div></div></div>
+      <div class="nodes edge"><div class="nd"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><div><b>Nginx reverse proxy</b><small>single origin · health endpoints</small></div></div></div>
+    </div>
+    <div class="flow"></div>
+    <div class="lbl-m">04 <b>/</b> Data &amp; identity</div>
+    <div class="nodes"><div class="nd"><span class="ico"><svg class="i"><use href="#db"/></svg></span><div><b>PostgreSQL</b><small>migrations · enforced invariants</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><div><b>OIDC single sign-on</b><small>Zitadel · role-based access</small></div></div></div>
+    <div class="flow"></div>
+    <div class="lbl-m">05 <b>/</b> Consumers</div>
+    <div class="nodes"><div class="nd"><span class="ico"><svg class="i"><use href="#chart"/></svg></span><div><b>Uptime dashboard</b><small>React · TypeScript</small></div></div><div class="nd"><span class="ico"><svg class="i"><use href="#mail"/></svg></span><div><b>Email alerts</b><small>per-person subscriptions</small></div></div></div>
+    <p class="arch-cap">Simplified from my uptime dashboard, alerting, battery monitoring and fleet platform projects. Illustrative, not a production diagram.</p>
+  </div>
+</div></section>
+
+<section class="alt" id="skills"><div class="wrap">
   <div class="head rv"><div class="eb">Skills</div>
   <h2>Business first, <em class="it">tech</em> to back it up</h2>
   <p class="sub">Strategy and operations skills lead, supported by a hands-on data and engineering toolkit.</p></div>
@@ -585,7 +651,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="alt" id="education"><div class="wrap">
+<section id="education"><div class="wrap">
   <div class="head rv"><div class="eb">Background</div>
   <h2>Education &amp; <em class="it">certifications</em></h2></div>
   <div class="two rv">
@@ -604,7 +670,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap"><div class="cbox rv">
+<section class="alt" id="contact"><div class="wrap"><div class="cbox rv">
   <img class="avatar" src="img/avatar.jpg" width="92" height="92" alt="Devyani Deshmukh" loading="lazy" decoding="async">
   <div class="eb">Contact</div>
   <h2>Let's electrify <em class="it">what's next</em></h2>
@@ -709,6 +775,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
+/* illustrative service-health console */
+(function(){
+  const rows=$$('.console .cs');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let busy=-1,ticks=0;
+  setInterval(()=>{
+    if(busy>=0){ticks++;if(ticks>=2){rows[busy].className='cs ok';rows[busy].innerHTML='&#9679; operational';busy=-1;ticks=0}return}
+    busy=Math.floor(Math.random()*rows.length);rows[busy].className='cs warn';rows[busy].innerHTML='&#9679; degraded';ticks=0;
+  },2600);
+})();
+
 /* career track tabs */
 (function(){
   const tabs=$$('.tab'),panels=$$('.panel');
@@ -723,6 +799,7 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('ddevyani28
 </script>
 </body>
 </html>
+
 
 
 
